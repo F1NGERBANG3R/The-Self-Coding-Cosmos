@@ -29,3 +29,5 @@ git commit -m "Initial commit: Self-Coding Cosmos proposal package" || echo "Not
 git push -u origin main
 
 echo "Push complete: F1NGERBANG3R/The-Self-Coding-Cosmos"
+
+~/Downloads/The-Self-Coding-Cosmos

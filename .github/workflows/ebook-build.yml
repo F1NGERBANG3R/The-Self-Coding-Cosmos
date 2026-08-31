@@ -1,0 +1,35 @@
+name: Build EPUB and PDF
+on:
+  push:
+    branches: [ main, ci/ebook-build ]
+    paths:
+      - 'manuscript/**'
+      - 'metadata/**'
+      - 'proposal/**'
+      - 'manifest.json'
+      - '.github/workflows/ebook-build.yml'
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (Pandoc + TeX Live)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra jq
+
+      - name: Make build script executable
+        run: chmod +x scripts/build.sh
+
+      - name: Build EPUB and PDF
+        run: scripts/build.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebook-outputs
+          path: release/*.{epub,pdf}

@@ -1,0 +1,38 @@
+name: ebook-build
+
+on:
+  push:
+    branches:
+      - main
+      - ci/ebook-build
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-latex-base
+
+      - name: Build EPUB and PDF
+        run: |
+          chmod +x scripts/build.sh
+          scripts/build.sh
+
+      - name: Upload ebook artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebook-artifacts
+          path: |
+            release/The-Self-Coding-Cosmos.epub
+            release/The-Self-Coding-Cosmos.pdf

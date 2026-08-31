@@ -1,0 +1,11 @@
+{
+  "manuscript": [
+    "00-title-page.md",
+    "01-dedication.md",
+    "02-epigraph.md",
+    "03-authors-note.md",
+    "04-introduction.md",
+    "book-01-awakening-of-the-code.md",
+    "book-02-descent-engine.md"
+  ]
+}

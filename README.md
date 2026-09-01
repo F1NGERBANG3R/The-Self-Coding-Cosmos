@@ -4,7 +4,7 @@
 
 Requirements:
 - `pandoc`
-- TeX Live with `pdflatex`
+- TeX Live with `pdflatex` (or `xelatex`)
 
 From repository root:
 
@@ -16,3 +16,13 @@ scripts/build.sh
 Build outputs:
 - `release/The-Self-Coding-Cosmos.epub`
 - `release/The-Self-Coding-Cosmos.pdf`
+- `release/MANUSCRIPT.md`
+
+Optional:
+
+```bash
+COVER_IMAGE=cover/cover.jpg scripts/build.sh
+PDF_ENGINE=xelatex scripts/build.sh
+```
+
+The manuscript order is controlled by `manifest.json`.

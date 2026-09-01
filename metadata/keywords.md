@@ -1,0 +1,23 @@
+---
+keywords:
+  - science fiction
+  - speculative fiction
+  - artificial intelligence
+  - AI alignment
+  - machine consciousness
+  - systems engineering
+  - cyberpunk
+  - posthuman
+  - transhumanism
+  - first contact
+  - space opera
+  - hard sci-fi
+  - philosophical fiction
+  - digital mythology
+  - near future
+  - distributed systems
+  - emergent behavior
+  - ethical technology
+  - dystopian futures
+  - cosmic narrative
+---

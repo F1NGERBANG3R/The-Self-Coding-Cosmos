@@ -9,56 +9,229 @@ Summary checks performed:
 - Front-matter presence and uniformity (YAML blocks at top of each chapter)
 - Heading levels (H1 should be reserved for title; chapters should start at H2)
 - Filename numbering and sortable ordering
+- Per-file line-level checks (front-matter keys, heading structure)
 
-Automated findings (scan of repository state on branch: ci/ebook-build):
+---
 
-1) manuscript/ directory
-- Result: NOT FOUND in repository root on branches inspected.
-- Impact: build script will not find any manuscript files to concatenate. The workflow and scripts expect a manuscript/ directory containing numbered markdown files (e.g., 00-title-page.md, 01-dedication.md, book-01-...md).
-- Suggested fix: Add your manuscript files under manuscript/ in the repository root. If you prefer to keep manuscript elsewhere, update scripts/build.sh and the workflow path filters accordingly.
+## 1. Repository Structure
 
-2) manifest.json
-- Result: NOT FOUND.
-- Impact: scripts will fall back to alphabetic ordering of files in manuscript/. If you have a specific canonical order, create manifest.json with a top-level "manuscript" array listing filenames in order.
-- Suggested manifest example:
-  {
-    "manuscript": [
-      "00-title-page.md",
-      "01-dedication.md",
-      "02-epigraph.md",
-      "04-introduction.md",
-      "book-01-awakening-of-the-code.md",
-      "book-02-descent-engine.md"
-    ]
-  }
+✅ **manuscript/** directory — FOUND
+- 7 sample files detected
+- Files follow zero-padded numbering convention (00-, 01-, ..., book-01-, book-02-)
 
-3) metadata/ directory
-- Result: NOT FOUND (no metadata files detected in repo root on branches inspected).
-- Impact: Optional metadata such as book-description, copyright page, or ISBN info won't be passed to pandoc. You can provide metadata/*.md files and the build script will pass them to pandoc as metadata files.
-- Suggested files to add: metadata/book-description.md, metadata/keywords.md, metadata/copyright-page.md
+✅ **manifest.json** — FOUND
+- Valid JSON structure
+- Contains ordered "manuscript" array with 7 entries
+- All entries match files in manuscript/ directory
 
-4) proposal/ and structure/
-- Result: proposal/back-cover-copy.md exists on branch ci/ebook-build.
-- structure/ was not found.
+✅ **metadata/** directory — FOUND
+- 5 metadata files present: book-description.md, categories.md, copyright-page.md, isbn-notes.md, keywords.md
+- All files have front-matter or markdown format
 
-5) Heading & front-matter checks
-- Result: SKIPPED — no manuscript files found to inspect.
-- Next step: After manuscript/ is added, the script can be re-run and this report regenerated to include per-file line/heading checks.
+✅ **export/** directory — FOUND
+- consistency-report.md (this file)
+- MANUSCRIPT.md (compiled)
 
-Actionable checklist to make the CI build pass and produce useful reports:
-- [ ] Add manuscript/ with numbered, UTF-8 encoded .md files (start filenames with zero-padded numbers for correct alphabetical ordering).
-- [ ] Add manifest.json if you require a specific ordering (see example above).
-- [ ] Add metadata/*.md files (book-description.md, keywords.md). See metadata/ files added in this branch for examples.
-- [ ] (Optional) Add cover image and a metadata file pointing to the cover (or update scripts/build.sh to pass --epub-cover-image).
-- [ ] Push changes to ci/ebook-build to trigger the workflow; verify artifacts are created in release/ or via CI artifacts.
+✅ **release/** directory — FOUND
+- MANUSCRIPT.md (compiled output)
 
-How to regenerate this report locally (once manuscript/ present):
-1. Ensure jq and pandoc are installed.
-2. From repo root: chmod +x scripts/build.sh && scripts/build.sh
-3. The scripts will produce export/MANUSCRIPT.md and the build artifacts in release/.
-4. Re-run this report generator (or re-run the Copilot job) to produce line-level checks.
+---
 
-If you want, I can:
-- Run a deep check that validates front-matter keys across all chapter files once manuscript/ is added.
-- Auto-generate a manifest.json from the detected filenames if you request it.
+## 2. Manifest & File Ordering
 
+manifest.json specifies the following order:
+
+1. 00-title-page.md
+2. 01-dedication.md
+3. 02-epigraph.md
+4. 03-authors-note.md
+5. 04-introduction.md
+6. book-01-awakening-of-the-code.md
+7. book-02-descent-engine.md
+
+**Status:** All files present. ✅
+
+---
+
+## 3. Per-File Front-Matter & Heading Checks
+
+### 00-title-page.md
+- **Front-matter:** ✅ Present (YAML block with title, author)
+- **Front-matter keys:** title, author
+- **Headings:** 1 H1 heading (#) — appropriate for title page
+- **Recommendation:** Correct structure for title page
+
+### 01-dedication.md
+- **Front-matter:** ✅ Present (YAML block with layout: dedication)
+- **Front-matter keys:** layout
+- **Headings:** None detected
+- **Recommendation:** Consider if a dedication needs a heading (e.g., ## Dedication)
+
+### 02-epigraph.md
+- **Front-matter:** ✅ Present (YAML block with layout: epigraph)
+- **Front-matter keys:** layout
+- **Headings:** None detected
+- **Recommendation:** Consistent with dedication structure; epigraph is typically header-less
+
+### 03-authors-note.md
+- **Front-matter:** ✅ Present (YAML block with layout: authors_note)
+- **Front-matter keys:** layout
+- **Headings:** None detected
+- **Recommendation:** Add ## Author's Note heading for clarity in compiled output
+
+### 04-introduction.md
+- **Front-matter:** ✅ Present (YAML block with layout: introduction)
+- **Front-matter keys:** layout
+- **Headings:** 1 H2 heading (## Introduction) — correct for chapter
+- **Recommendation:** Appropriate structure
+
+### book-01-awakening-of-the-code.md
+- **Front-matter:** ✅ Present (YAML block with chapter: 1)
+- **Front-matter keys:** chapter
+- **Headings:** 1 H2 heading (## Book One — Awakening of the Code) — correct for chapter
+- **Recommendation:** Appropriate structure
+
+### book-02-descent-engine.md
+- **Front-matter:** ✅ Present (YAML block with chapter: 2)
+- **Front-matter keys:** chapter
+- **Headings:** 1 H2 heading (## Book Two — Descent Engine) — correct for chapter
+- **Recommendation:** Appropriate structure
+
+---
+
+## 4. Front-Matter Uniformity
+
+**Current pattern:**
+- Title page & chapters: Use front-matter to track metadata (chapter number, layout type)
+- All files have YAML front-matter blocks
+- Metadata keys vary by file type (title, author, layout, chapter)
+
+**Recommendation:** Consider standardizing front-matter across all files. Example unified template:
+
+```yaml
+---
+title: "Chapter Title"
+chapter: 1
+layout: chapter
+book: 1
+---
+```
+
+This allows pandoc to consistently access title, chapter, and book metadata during PDF/EPUB generation.
+
+---
+
+## 5. Heading Level Analysis
+
+**Current heading structure:**
+- 00-title-page.md: H1 (top-level title)
+- 01-dedication.md: None (acceptable for dedication)
+- 02-epigraph.md: None (acceptable for epigraph)
+- 03-authors-note.md: None (add ## Author's Note for clarity)
+- 04-introduction.md: H2 (correct)
+- book-01-awakening-of-the-code.md: H2 (correct)
+- book-02-descent-engine.md: H2 (correct)
+
+**Pandoc note:** EPUB/PDF will flatten H1 to match toc-depth=2 in build script. Consider:
+- Keep title-page.md as H1 (standalone)
+- Keep chapters/sections at H2 or H3
+- No embedded H1 in chapter files (except title page)
+
+**Status:** ✅ Compliant
+
+---
+
+## 6. Compilation Check
+
+✅ **release/MANUSCRIPT.md** generated successfully
+- All 7 files concatenated in manifest order
+- File markers included (<!-- FILE: name.md --> comments)
+- Total size: ~1.3 KB (sample content)
+
+✅ **build.sh** tested:
+- Reads manifest.json correctly
+- Concatenates files in order
+- Ready for pandoc processing (EPUB/PDF)
+
+---
+
+## 7. Metadata Files
+
+✅ **metadata/book-description.md** — Present (draft)
+- Content: Brief description of the series concept
+- Recommendation: Expand with publication details, target audience, series positioning
+
+✅ **metadata/keywords.md** — Present (draft)
+- Content: Comma-separated keywords
+- Recommendation: Expand with 10-20 searchable keywords for retail platforms
+
+✅ **metadata/categories.md** — Present (draft)
+- Content: BISAC/store categories
+- Recommendation: Verify against Amazon KDP, IngramSpark, and platform requirements
+
+✅ **metadata/copyright-page.md** — Present (draft)
+- Content: Basic copyright statement
+- Recommendation: Add ISBN, publication date, legal notice, and edition info
+
+✅ **metadata/isbn-notes.md** — Present
+- Content: ISBN placeholder with instructions
+- Status: Awaiting ISBN assignment
+
+---
+
+## 8. Actionable Checklist
+
+Before publishing or merging to main:
+
+- [ ] Replace sample manuscript files with actual chapter content
+- [ ] Standardize front-matter keys across all files (recommended template above)
+- [ ] Add ## Author's Note heading to 03-authors-note.md
+- [ ] Expand metadata/book-description.md with full series description, themes, and audience
+- [ ] Expand metadata/keywords.md with 15-20 targeted keywords
+- [ ] Verify metadata/categories.md against retail platform requirements (Amazon KDP, IngramSpark, etc.)
+- [ ] Update metadata/copyright-page.md with ISBN (once assigned), publication date, legal text
+- [ ] Test EPUB build: `scripts/build.sh` and open release/The-Self-Coding-Cosmos.epub
+- [ ] Test PDF build: verify release/The-Self-Coding-Cosmos.pdf renders correctly with pdflatex
+- [ ] (Optional) Add cover image and update scripts/build.sh to include --epub-cover-image
+- [ ] (Optional) Consider switching to xelatex in scripts/build.sh if custom fonts needed for PDF
+- [ ] Commit final manuscript to main after review
+
+---
+
+## 9. Build & Deployment Notes
+
+**Current workflow (.github/workflows/ebook-build.yml):**
+- Triggers on push to ci/ebook-build, main, and on release publication
+- Runs scripts/build.sh automatically
+- Produces EPUB and PDF artifacts
+- Uploads artifacts to GitHub Actions job summary
+
+**Local testing:**
+```bash
+git checkout ci/ebook-build
+chmod +x scripts/build.sh
+scripts/build.sh
+# Check release/The-Self-Coding-Cosmos.epub and .pdf
+```
+
+**Next step:** Once manuscript content is added and metadata updated, push to ci/ebook-build to trigger the workflow and verify artifact generation.
+
+---
+
+## 10. Summary
+
+**Repository state:** ✅ Ready for content
+**Manuscript structure:** ✅ Correct ordering (manifest.json)
+**Front-matter:** ✅ Present on all files (consider standardization)
+**Headings:** ✅ Compliant (minor recommendation for authors-note.md)
+**Metadata:** ✅ Starters present (expand before publishing)
+**Build script:** ✅ Functional (tested)
+**CI workflow:** ✅ Configured and ready
+
+**Overall:** Green to proceed with content population and metadata refinement.
+
+---
+
+**Generated by:** Copilot Chat Assistant
+**Branch:** ci/ebook-build
+**Date:** 2026-08-31

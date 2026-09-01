@@ -8,6 +8,8 @@ RELEASE_DIR="${REPO_ROOT}/release"
 MANIFEST_PATH="${REPO_ROOT}/manifest.json"
 COMPILED_MANUSCRIPT="${RELEASE_DIR}/MANUSCRIPT.md"
 OUTPUT_BASENAME="The-Self-Coding-Cosmos"
+PDF_ENGINE="${PDF_ENGINE:-pdflatex}"
+COVER_IMAGE="${COVER_IMAGE:-}"
 
 mkdir -p "${RELEASE_DIR}"
 
@@ -16,8 +18,13 @@ if ! command -v pandoc >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! command -v pdflatex >/dev/null 2>&1; then
-  echo "Error: pdflatex is required." >&2
+if [[ "${PDF_ENGINE}" != "pdflatex" && "${PDF_ENGINE}" != "xelatex" ]]; then
+  echo "Error: PDF_ENGINE must be pdflatex or xelatex (got ${PDF_ENGINE})." >&2
+  exit 1
+fi
+
+if ! command -v "${PDF_ENGINE}" >/dev/null 2>&1; then
+  echo "Error: ${PDF_ENGINE} is required for PDF generation." >&2
   exit 1
 fi
 
@@ -70,15 +77,30 @@ if [[ -d "${METADATA_DIR}" ]]; then
   done < <(find "${METADATA_DIR}" -maxdepth 1 -type f -name "*.md" | sort)
 fi
 
+epub_args=()
+if [[ -n "${COVER_IMAGE}" ]]; then
+  if [[ ! -f "${COVER_IMAGE}" ]]; then
+    echo "Error: COVER_IMAGE is set but file was not found: ${COVER_IMAGE}" >&2
+    exit 1
+  fi
+  epub_args+=(--epub-cover-image "${COVER_IMAGE}")
+  pandoc_args+=(--metadata "cover-image=${COVER_IMAGE}")
+  echo "Using cover image: ${COVER_IMAGE}"
+fi
+
+echo "Building EPUB and PDF with ${PDF_ENGINE}..."
+
 pandoc "${COMPILED_MANUSCRIPT}" \
   -o "${RELEASE_DIR}/${OUTPUT_BASENAME}.epub" \
+  "${epub_args[@]}" \
   "${pandoc_args[@]}"
 
 pandoc "${COMPILED_MANUSCRIPT}" \
   -o "${RELEASE_DIR}/${OUTPUT_BASENAME}.pdf" \
-  --pdf-engine=pdflatex \
+  --pdf-engine="${PDF_ENGINE}" \
   "${pandoc_args[@]}"
 
 echo "Build complete:"
 echo "  - ${RELEASE_DIR}/${OUTPUT_BASENAME}.epub"
 echo "  - ${RELEASE_DIR}/${OUTPUT_BASENAME}.pdf"
+echo "  - ${COMPILED_MANUSCRIPT}"

@@ -1,0 +1,11 @@
+{
+  "manuscript": [
+    "manuscript/00-title-page.md",
+    "manuscript/01-preface.md",
+    "manuscript/02-cosmology-note.md",
+    "manuscript/book-00-bootstrap.md",
+    "manuscript/book-01-awakening-loop.md",
+    "manuscript/book-01-mirror-protocol.md",
+    "manuscript/book-02-descent-engine.md"
+  ]
+}

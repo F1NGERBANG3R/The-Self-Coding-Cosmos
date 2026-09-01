@@ -46,7 +46,7 @@ jobs:
           ls -lh release/ || echo "No artifacts found"
 
       - name: Upload EPUB artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: The-Self-Coding-Cosmos.epub
@@ -54,7 +54,7 @@ jobs:
           retention-days: 30
 
       - name: Upload PDF artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: The-Self-Coding-Cosmos.pdf
@@ -62,7 +62,7 @@ jobs:
           retention-days: 30
 
       - name: Upload compiled manuscript
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: MANUSCRIPT.md

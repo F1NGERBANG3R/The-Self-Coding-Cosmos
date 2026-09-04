@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - ci/ebook-build
+  pull_request:
+    branches:
+      - main
   release:
     types:
       - published
@@ -34,5 +37,6 @@ jobs:
         with:
           name: ebook-artifacts
           path: |
+            release/MANUSCRIPT.md
             release/The-Self-Coding-Cosmos.epub
             release/The-Self-Coding-Cosmos.pdf

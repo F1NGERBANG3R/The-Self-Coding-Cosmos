@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - ci/ebook-build
+  pull_request:
+    branches:
+      - main
   release:
     types:
       - published
@@ -22,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-latex-base
+          sudo apt-get install -y pandoc texlive-latex-base texlive-latex-recommended
 
       - name: Build EPUB and PDF
         run: |
@@ -34,5 +37,6 @@ jobs:
         with:
           name: ebook-artifacts
           path: |
+            release/MANUSCRIPT.md
             release/The-Self-Coding-Cosmos.epub
             release/The-Self-Coding-Cosmos.pdf

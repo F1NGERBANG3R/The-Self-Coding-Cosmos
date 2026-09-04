@@ -4,7 +4,7 @@
 
 Requirements:
 - `pandoc`
-- TeX Live with `pdflatex`
+- TeX Live with `pdflatex` and the standard recommended LaTeX packages
 
 From repository root:
 

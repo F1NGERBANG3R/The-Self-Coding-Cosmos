@@ -15,7 +15,6 @@ on:
 permissions:
   contents: write
   issues: write
-  pull-requests: write
 
 jobs:
   build:
@@ -45,18 +44,21 @@ jobs:
         with:
           name: The-Self-Coding-Cosmos-epub
           path: release/The-Self-Coding-Cosmos.epub
+          if-no-files-found: error
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
           name: The-Self-Coding-Cosmos-pdf
           path: release/The-Self-Coding-Cosmos.pdf
+          if-no-files-found: error
 
       - name: Upload Compiled Manuscript
         uses: actions/upload-artifact@v4
         with:
           name: The-Self-Coding-Cosmos-manuscript
           path: release/MANUSCRIPT.md
+          if-no-files-found: error
 
       - name: Comment build artifacts on PR
         if: github.event_name == 'pull_request'

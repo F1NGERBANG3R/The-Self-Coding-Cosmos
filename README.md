@@ -174,3 +174,5 @@ Repository URL: https://github.com/F1NGERBANG3R/The-Self-Coding-Cosmos
  
 https://www.relume.ai/app/site/01a07ca0-3187-7b1a-8d8b-1715ae5f11a5#mode=design
 
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"

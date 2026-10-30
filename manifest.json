@@ -1,11 +1,25 @@
 {
   "manuscript": [
     "manuscript/00-title-page.md",
-    "manuscript/01-preface.md",
-    "manuscript/02-cosmology-note.md",
-    "manuscript/book-00-bootstrap.md",
-    "manuscript/book-01-awakening-loop.md",
-    "manuscript/book-01-mirror-protocol.md",
-    "manuscript/book-02-descent-engine.md"
+    "manuscript/01-dedication.md",
+    "manuscript/02-epigraph.md",
+    "manuscript/03-authors-note.md",
+    "manuscript/04-introduction.md",
+    "manuscript/book-01-awakening-of-the-code.md",
+    "manuscript/book-02-descent-engine.md",
+    "manuscript/book-03-lattice-of-first-light.md",
+    "manuscript/book-04-silent-compiler.md",
+    "manuscript/book-05-carbon-syntax.md",
+    "manuscript/book-06-recursion-of-flesh.md",
+    "manuscript/book-07-machine-genesis.md",
+    "manuscript/book-08-mirror-protocol.md",
+    "manuscript/book-09-drift-of-the-architects.md",
+    "manuscript/book-10-entropys-debugger.md",
+    "manuscript/book-11-hidden-stack.md",
+    "manuscript/book-12-voices-in-the-kernel.md",
+    "manuscript/book-13-collapse-of-names.md",
+    "manuscript/book-14-unwritten-constant.md",
+    "manuscript/book-15-threshold-of-return.md",
+    "manuscript/book-16-final-gates.md"
   ]
 }

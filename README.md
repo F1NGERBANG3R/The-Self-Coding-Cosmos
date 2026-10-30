@@ -1,178 +1,39 @@
-# The-Self-Coding-Cosmos
+# The Self-Coding Cosmos
 
-## Build ebook artifacts locally
+*When the Universe Learns to Write Itself*
 
-Requirements:
-- `pandoc`
-- TeX Live with `pdflatex` (or `xelatex`)
+A sixteen-book, 160-chapter work of speculative cosmology: the universe is not a simulation — it is a program that writes itself. Four movements (Ignition, Embodiment, The Hidden, The Gates), four books each, ten chapters per book.
 
-From repository root:
+Live reader site: https://theselfcodingcosmos.grok.me
+
+## Repository layout
+
+| Path | Contents |
+|------|----------|
+| `manuscript/` | Front matter (`00-title-page` … `04-introduction`) and the 16 books (`book-01-awakening-of-the-code.md` … `book-16-final-gates.md`) |
+| `structure/master-outline.md` | Full architecture: movements, books, 160 chapter titles and site slugs |
+| `proposal/` | Back-cover copy, synopsis, comparable titles, subtitle options, chapter pitch, categories & keywords |
+| `metadata/copyright-page.md` | Copyright/ISBN placeholders (fed to pandoc as metadata) |
+| `cover/cover.jpg` | Cover image used by the EPUB build |
+| `assets/` | Site artwork: hero, lattice, descent, gates, og |
+| `manifest.json` | Manuscript build order |
+| `scripts/build.sh` | Pandoc build script |
+| `.github/workflows/ebook-build.yml` | CI: builds EPUB/PDF on push/PR, attaches them to published releases |
+| `export/` | Export notes and consistency report |
+| `release/MANUSCRIPT.md` | Last compiled manuscript (EPUB/PDF are build outputs, not committed) |
+| `archive/` | Earlier sci-fi novel-style stubs, metadata and back-cover copy, kept for reference |
+
+## Build locally
+
+Requirements: `pandoc`, plus TeX Live with `xelatex` (recommended) or `pdflatex`.
 
 ```bash
 chmod +x scripts/build.sh
-scripts/build.sh
+COVER_IMAGE=cover/cover.jpg PDF_ENGINE=xelatex scripts/build.sh
 ```
 
-Build outputs:
-- `release/The-Self-Coding-Cosmos.epub`
-- `release/The-Self-Coding-Cosmos.pdf`
-- `release/MANUSCRIPT.md`
+Outputs: `release/The-Self-Coding-Cosmos.epub`, `release/The-Self-Coding-Cosmos.pdf`, `release/MANUSCRIPT.md`. Order is controlled by `manifest.json`.
 
-Optional:
+## Status
 
-```bash
-COVER_IMAGE=cover/cover.jpg scripts/build.sh
-PDF_ENGINE=xelatex scripts/build.sh
-```
-
-The manuscript order is controlled by `manifest.json`.
-
-
-Project Structure for 'The Self-Coding Cosmos'
-
-Core Project Files
-
-• The-Self-Coding-Cosmos/
-
-• ├── README.md
-
-• ├── README.txt
-
-• ├── manifest.json
-
-Manuscript Chapters
-
-• ├── manuscript/
-
-• │ ├── 00-title-page.md
-
-• │ ├── 01-dedication.md
-
-• │ ├── 02-epigraph.md
-
-• │ ├── 03-authors-note.md
-
-• │ ├── 04-introduction.md
-
-• │ ├── book-01-awakening-of-the-code.md
-
-• │ ├── book-02-descent-engine.md
-
-• │ ├── ...
-
-• │ └── book-16-final-gates.md
-
-Proposal Documents
-
-• ├── proposal/
-
-• │ ├── subtitle-options.md
-
-• │ ├── back-cover-copy.md
-
-• │ ├── authors-note.md
-
-• │ ├── chapter-pitch.md
-
-• │ ├── publisher-synopsis.md
-
-• │ └── full-proposal.md
-
-Structural Planning
-
-• ├── structure/
-
-• │ ├── sixteen-book-architecture.md
-
-• │ ├── final-arc-chapters-131-160.md
-
-• │ └── chapter-template.md
-
-Metadata and Copyright Information
-
-• ├── metadata/
-
-• │ ├── book-description.md
-
-• │ ├── keywords.md
-
-• │ ├── categories.md
-
-• │ ├── copyright-page.md
-
-• │ └── isbn-notes.md
-
-Export Guides
-
-• ├── export/
-
-• │ ├── PDF-EXPORT-GUIDE.md
-
-• │ ├── EPUB-EXPORT-GUIDE.md
-
-• │ └── PRINT-EXPORT-GUIDE.md
-
-Final Release Files
-
-• └── release/
-
-• ├── The-Self-Coding-Cosmos_Proposal.pdf
-
-• ├── The-Self-Coding-Cosmos_Manuscript.pdf
-
-• ├── The-Self-Coding-Cosmos.epub
-
-• └── The-Self-Coding-Cosmos_README.txt
-
-
-
-The-Self-Coding-Cosmos/
-├── README.md
-├── README.txt
-├── manifest.json
-├── manuscript/
-│ ├── 00-title-page.md
-│ ├── 01-dedication.md
-│ ├── 02-epigraph.md
-│ ├── 03-authors-note.md
-│ ├── 04-introduction.md
-│ ├── book-01-awakening-of-the-code.md
-│ ├── book-02-descent-engine.md
-│ ├── ...
-│ └── book-16-final-gates.md
-├── proposal/
-│ ├── subtitle-options.md
-│ ├── back-cover-copy.md
-│ ├── authors-note.md
-│ ├── chapter-pitch.md
-│ ├── publisher-synopsis.md
-│ └── full-proposal.md
-├── structure/
-│ ├── sixteen-book-architecture.md
-│ ├── final-arc-chapters-131-160.md
-│ └── chapter-template.md
-├── metadata/
-│ ├── book-description.md
-│ ├── keywords.md
-│ ├── categories.md
-│ ├── copyright-page.md
-│ └── isbn-notes.md
-├── export/
-│ ├── PDF-EXPORT-GUIDE.md
-│ ├── EPUB-EXPORT-GUIDE.md
-│ └── PRINT-EXPORT-GUIDE.md
-└── release/
-├── The-Self-Coding-Cosmos_Proposal.pdf
-├── The-Self-Coding-Cosmos_Manuscript.pdf
-├── The-Self-Coding-Cosmos.epub
-└── The-Self-Coding-Cosmos_README.txt
-
-
-
-Repository URL: https://github.com/F1NGERBANG3R/The-Self-Coding-Cosmos
-
- 
-https://www.relume.ai/app/site/01a07ca0-3187-7b1a-8d8b-1715ae5f11a5#mode=design
-
-
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+All 160 chapters exist in draft (~19.5k words; Book I is the fullest at ~2k words, most later chapters ~100 words). Author bio and final ISBN/publication details are still to come.

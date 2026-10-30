@@ -13,9 +13,8 @@ on:
       - published
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: write  # attach files to published releases
+  issues: write    # post the build-artifacts comment on PRs
 
 jobs:
   build:
@@ -31,7 +30,7 @@ jobs:
 
       - name: Build EPUB and PDF
         env:
-          PDF_ENGINE: pdflatex
+          PDF_ENGINE: xelatex
           COVER_IMAGE: cover/cover.jpg
         run: |
           chmod +x scripts/build.sh

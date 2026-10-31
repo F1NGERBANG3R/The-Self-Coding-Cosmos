@@ -4,7 +4,7 @@
 - [x] Expand Books I, II, III, XVI (v0.2.0)
 - [ ] Author review of expansions for voice and accuracy
 - [ ] Fact-check every named thinker/idea against primary sources
-- [ ] Expand Books IV–XV signature chapters
+- [x] Expand Books IV–XV (v0.3.0)
 - [ ] Copyedit and proofread; update metadata/copyright-page.md
 - [ ] Decide whether expanded text replaces live-site text
 

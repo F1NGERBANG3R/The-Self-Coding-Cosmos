@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellular Automata — The Self-Coding Cosmos</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>The Self-Coding Cosmos</h1><nav><a href="reader.html">Reader</a><a href="glossary.html">Glossary</a><a href="automaton.html">Cellular Automaton</a><a href="quine.html">Quine</a></nav></header>
+<main style="max-width:none">
+<h2>The First Instruction, Iterated</h2>
+<p>Book I imagines the cosmos beginning with a rule that can keep being read. Below, a one-line rule runs on a row of cells. Each new row is computed from the one above it. Try Rule 110 (proven capable of universal computation), Rule 30 (apparent randomness), or Rule 90 (a fractal).</p>
+<p><label>Rule <input id="rule" type="number" min="0" max="255" value="110" style="width:5em"></label>
+<select id="init"><option value="single">Single cell</option><option value="random">Random row</option></select>
+<button id="run1d">Run</button></p>
+<canvas id="ca1" width="400" height="300" style="width:800px"></canvas>
+<h2>Game of Life</h2>
+<p>Conway's two-dimensional automaton: a cell survives with 2 or 3 neighbors and is born with exactly 3. Click cells to toggle them.</p>
+<p><button id="play">Play / Pause</button> <button id="step">Step</button> <button id="rand">Randomize</button> <button id="glider">Gliders</button> <button id="clear">Clear</button> Generation: <span id="gen">0</span></p>
+<canvas id="life" width="120" height="80" style="width:720px;cursor:crosshair"></canvas>
+</main><script src="automaton.js"></script></body></html>

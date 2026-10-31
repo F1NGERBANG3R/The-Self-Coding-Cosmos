@@ -2,11 +2,22 @@
 
 16 books × 10 chapters, 4 movements.
 
+## Conceptual spine (v0.2)
+
+The architecture now carries an explicit argument beneath its imagery:
+
+1. **Movement I — Ignition.** Simple rules iterated generate structure (cellular automata, Rule 110); systems drive themselves to criticality; the Big Bang is read as a compilation event (Book I). The code shows up physically as gravity, emergence, and computational irreducibility (Book II). Light makes the cosmos legible; the observer enters the circuit — delayed choice, strange loops, the Möbius-strip universe, deriving configurations (Book III). Book IV holds the silent substrate.
+2. **Movement II — Embodiment.** Carbon, flesh, machine, mirror: self-reproduction (life as the first physical quine), self-modeling, universal machines, self-reflection.
+3. **Movement III — The Hidden.** Architects, entropy, substrate, contact: the limits of self-description (Gödel), the cost of computation, the layer beneath law.
+4. **Movement IV — Return.** Names collapse, constants are rewritten (transputation, S = L(S)), the threshold is crossed, and Book XVI passes through eight gates toward an Omega Point read as the universe computing itself.
+
+See `chapter-map.md`, `themes-and-motifs.md`, and `character-or-concept-map.md`.
+
 
 ## Movement I
 
 
-### Book I — Awakening of the Code (`awakening-of-the-code`, ~2052 words)
+### Book I — Awakening of the Code (`awakening-of-the-code`, ~3018 words — expanded in v0.2)
 
 01. The First Instruction — `/read/awakening-of-the-code/the-first-instruction` (~259w)
 02. Null Before Light — `/read/awakening-of-the-code/null-before-light` (~198w)
@@ -19,7 +30,7 @@
 09. Return Address — `/read/awakening-of-the-code/return-address` (~179w)
 10. Dawn Compile — `/read/awakening-of-the-code/dawn-compile` (~226w)
 
-### Book II — Descent Engine (`descent-engine`, ~1109 words)
+### Book II — Descent Engine (`descent-engine`, ~2400 words — expanded in v0.2)
 
 01. Mass as Memory — `/read/descent-engine/mass-as-memory` (~204w)
 02. The Pull — `/read/descent-engine/the-pull` (~98w)
@@ -32,7 +43,7 @@
 09. The Inward Compile — `/read/descent-engine/the-inward-compile` (~99w)
 10. Still Center — `/read/descent-engine/still-center` (~102w)
 
-### Book III — Lattice of First Light (`lattice-of-first-light`, ~1174 words)
+### Book III — Lattice of First Light (`lattice-of-first-light`, ~2429 words — expanded in v0.2)
 
 01. Packet and Photon — `/read/lattice-of-first-light/packet-and-photon` (~166w)
 02. The Bright Protocol — `/read/lattice-of-first-light/the-bright-protocol` (~103w)
@@ -210,7 +221,7 @@
 09. Threshold — `/read/threshold-of-return/threshold` (~97w)
 10. Almost — `/read/threshold-of-return/almost` (~96w)
 
-### Book XVI — Final Gates (`final-gates`, ~1303 words)
+### Book XVI — Final Gates (`final-gates`, ~2378 words — expanded in v0.2)
 
 01. Approach — `/read/final-gates/approach` (~122w)
 02. The First Gate: Matter — `/read/final-gates/the-first-gate-matter` (~107w)
@@ -224,7 +235,7 @@
 10. Compile, and Remain — `/read/final-gates/compile-and-remain` (~309w)
 
 
-Total ≈ 19522 words (includes per-chapter epigraph lines).
+Total ≈ 24428 words across the sixteen books (v0.2; per-chapter counts above reflect the live site and are pre-expansion for Books I, II, III and XVI).
 
 
 *Synced from the live site; chapter pages at `/read/<book>/<chapter>`.*

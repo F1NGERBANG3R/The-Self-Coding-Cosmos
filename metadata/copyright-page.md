@@ -1,5 +1,5 @@
 ---
-copyright: "Copyright © 2026 F1NGERBANG3R"
+copyright: "Copyright © 2026 Seng Thao"
 rights: All rights reserved.
 isbn_epub: "ISBN-13: [TO BE ASSIGNED]"
 isbn_paperback: "ISBN-13: [TO BE ASSIGNED]"

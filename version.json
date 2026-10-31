@@ -1,0 +1,5 @@
+{
+  "book": {"version": "0.2.0", "status": "manuscript draft", "date": "2026-10-30", "expanded": ["book-01","book-02","book-03","book-16"]},
+  "site": {"version": "0.1.0", "status": "static companion (unreleased)", "date": "2026-10-30"},
+  "live_site": "https://theselfcodingcosmos.grok.me"
+}

@@ -2,11 +2,11 @@
  "books": [
   {
    "id": "00-title-page",
-   "title": "00-title-page",
+   "title": "Title Page",
    "chapters": [
     {
-     "title": "00-title-page",
-     "markdown": "---\ntitle: The Self-Coding Cosmos\nsubtitle: When the Universe Learns to Write Itself\nauthor: F1NGERBANG3R\ndate: 2026\nlanguage: en-US\n---"
+     "title": "The Self-Coding Cosmos",
+     "markdown": "*When the Universe Learns to Write Itself*\n\nby F1NGERBANG3R"
     }
    ]
   },

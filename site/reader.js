@@ -8,6 +8,7 @@
       .replace(/`(.+?)`/g, '<code>$1</code>');
   }
   function md(text) {
+    text = text.replace(/^\s*---\s*\n[\s\S]*?\n---\s*(\n|$)/, ""); // defensive: drop YAML front matter
     return text.split(/\n{2,}/).map(b => {
       b = b.trim(); if (!b) return '';
       const h = b.match(/^(#{1,4})\s+(.*)/); if (h) return `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;

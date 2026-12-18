@@ -1,0 +1,14 @@
+{
+  "book": {
+    "version": "0.3.0",
+    "status": "manuscript draft",
+    "date": "2026-10-30",
+    "expanded": "all sixteen books"
+  },
+  "site": {
+    "version": "0.1.0",
+    "status": "static companion (unreleased)",
+    "date": "2026-10-30"
+  },
+  "live_site": "https://theselfcodingcosmos.grok.me"
+}

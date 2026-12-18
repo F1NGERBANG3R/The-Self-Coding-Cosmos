@@ -1,0 +1,13 @@
+{
+  "title": "The Self-Coding Cosmos",
+  "description": "A sixteen-book speculative cosmology of a universe that compiles itself: emergence from code, the observer as compiler, the universe as a quine, and the Omega Point.",
+  "canonical": "https://theselfcodingcosmos.grok.me",
+  "keywords": ["computational universe","self-coding universe","self-organizing systems","self-organized criticality","emergent phenomena","emergence","cellular automata","Rule 110","Game of Life","physics of information","it from bit","participatory universe","consciousness as compiler","observer effect","self-reference","strange loops","quine","universe as a quine","transputation","self-defining systems","Omega Point","computational irreducibility","digital physics","mathematical universe","philosophy of physics","speculative cosmology","literary science","recursion","simulation hypothesis"],
+  "pages": {
+    "reader.html": {"title": "Reader — The Self-Coding Cosmos", "keywords": ["read online","speculative cosmology","computational universe"]},
+    "glossary.html": {"title": "Glossary — The Self-Coding Cosmos", "keywords": ["transputation","quine","computational irreducibility","Omega Point"]},
+    "automaton.html": {"title": "Cellular Automata — The Self-Coding Cosmos", "keywords": ["Rule 110","Game of Life","cellular automata","emergence"]},
+    "quine.html": {"title": "A Quine — The Self-Coding Cosmos", "keywords": ["quine","self-reference","self-reproducing program"]}
+  },
+  "og_image": "../assets/og.jpg"
+}

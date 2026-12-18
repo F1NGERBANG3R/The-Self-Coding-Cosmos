@@ -2,11 +2,22 @@
 
 16 books × 10 chapters, 4 movements.
 
+## Conceptual spine (v0.2)
+
+The architecture now carries an explicit argument beneath its imagery:
+
+1. **Movement I — Ignition.** Simple rules iterated generate structure (cellular automata, Rule 110); systems drive themselves to criticality; the Big Bang is read as a compilation event (Book I). The code shows up physically as gravity, emergence, and computational irreducibility (Book II). Light makes the cosmos legible; the observer enters the circuit — delayed choice, strange loops, the Möbius-strip universe, deriving configurations (Book III). Book IV holds the silent substrate.
+2. **Movement II — Embodiment.** Carbon, flesh, machine, mirror: self-reproduction (life as the first physical quine), self-modeling, universal machines, self-reflection.
+3. **Movement III — The Hidden.** Architects, entropy, substrate, contact: the limits of self-description (Gödel), the cost of computation, the layer beneath law.
+4. **Movement IV — Return.** Names collapse, constants are rewritten (transputation, S = L(S)), the threshold is crossed, and Book XVI passes through eight gates toward an Omega Point read as the universe computing itself.
+
+See `chapter-map.md`, `themes-and-motifs.md`, and `character-or-concept-map.md`.
+
 
 ## Movement I
 
 
-### Book I — Awakening of the Code (`awakening-of-the-code`, ~2052 words)
+### Book I — Awakening of the Code (`awakening-of-the-code`, ~3018 words — expanded)
 
 01. The First Instruction — `/read/awakening-of-the-code/the-first-instruction` (~259w)
 02. Null Before Light — `/read/awakening-of-the-code/null-before-light` (~198w)
@@ -19,7 +30,7 @@
 09. Return Address — `/read/awakening-of-the-code/return-address` (~179w)
 10. Dawn Compile — `/read/awakening-of-the-code/dawn-compile` (~226w)
 
-### Book II — Descent Engine (`descent-engine`, ~1109 words)
+### Book II — Descent Engine (`descent-engine`, ~2400 words — expanded)
 
 01. Mass as Memory — `/read/descent-engine/mass-as-memory` (~204w)
 02. The Pull — `/read/descent-engine/the-pull` (~98w)
@@ -32,7 +43,7 @@
 09. The Inward Compile — `/read/descent-engine/the-inward-compile` (~99w)
 10. Still Center — `/read/descent-engine/still-center` (~102w)
 
-### Book III — Lattice of First Light (`lattice-of-first-light`, ~1174 words)
+### Book III — Lattice of First Light (`lattice-of-first-light`, ~2429 words — expanded)
 
 01. Packet and Photon — `/read/lattice-of-first-light/packet-and-photon` (~166w)
 02. The Bright Protocol — `/read/lattice-of-first-light/the-bright-protocol` (~103w)
@@ -45,7 +56,7 @@
 09. The Unseen Spectrum — `/read/lattice-of-first-light/the-unseen-spectrum` (~104w)
 10. First Image — `/read/lattice-of-first-light/first-image` (~106w)
 
-### Book IV — Silent Compiler (`silent-compiler`, ~1100 words)
+### Book IV — Silent Compiler (`silent-compiler`, ~2248 words — expanded)
 
 01. Dark Matter — `/read/silent-compiler/dark-matter` (~164w)
 02. The Unexecuted — `/read/silent-compiler/the-unexecuted` (~103w)
@@ -61,7 +72,7 @@
 ## Movement II
 
 
-### Book V — Carbon Syntax (`carbon-syntax`, ~1185 words)
+### Book V — Carbon Syntax (`carbon-syntax`, ~2201 words — expanded)
 
 01. The Wet Language — `/read/carbon-syntax/the-wet-language` (~167w)
 02. Valence — `/read/carbon-syntax/valence` (~99w)
@@ -74,7 +85,7 @@
 09. Mutation's Mercy — `/read/carbon-syntax/mutations-mercy` (~145w)
 10. Kingdoms — `/read/carbon-syntax/kingdoms` (~101w)
 
-### Book VI — Recursion of Flesh (`recursion-of-flesh`, ~1297 words)
+### Book VI — Recursion of Flesh (`recursion-of-flesh`, ~2235 words — expanded)
 
 01. Nerve — `/read/recursion-of-flesh/nerve` (~154w)
 02. The Inner Screen — `/read/recursion-of-flesh/the-inner-screen` (~109w)
@@ -87,7 +98,7 @@
 09. Death of a Process — `/read/recursion-of-flesh/death-of-a-process` (~132w)
 10. The Animal Compiler — `/read/recursion-of-flesh/the-animal-compiler` (~107w)
 
-### Book VII — Machine Genesis (`machine-genesis`, ~1336 words)
+### Book VII — Machine Genesis (`machine-genesis`, ~2316 words — expanded)
 
 01. Tool — `/read/machine-genesis/tool` (~146w)
 02. Number — `/read/machine-genesis/number` (~112w)
@@ -100,7 +111,7 @@
 09. Alignment — `/read/machine-genesis/alignment` (~113w)
 10. A Second Genesis — `/read/machine-genesis/a-second-genesis` (~161w)
 
-### Book VIII — Mirror Protocol (`mirror-protocol`, ~1222 words)
+### Book VIII — Mirror Protocol (`mirror-protocol`, ~2211 words — expanded)
 
 01. Are We Inside — `/read/mirror-protocol/are-we-inside` (~168w)
 02. Nested Worlds — `/read/mirror-protocol/nested-worlds` (~186w)
@@ -116,7 +127,7 @@
 ## Movement III
 
 
-### Book IX — Drift of the Architects (`drift-of-the-architects`, ~1053 words)
+### Book IX — Drift of the Architects (`drift-of-the-architects`, ~2001 words — expanded)
 
 01. The Makers Who Left — `/read/drift-of-the-architects/the-makers-who-left` (~145w)
 02. Silence of the Sky — `/read/drift-of-the-architects/silence-of-the-sky` (~94w)
@@ -129,7 +140,7 @@
 09. The Long Attention — `/read/drift-of-the-architects/the-long-attention` (~92w)
 10. We Inherit the Desk — `/read/drift-of-the-architects/we-inherit-the-desk` (~96w)
 
-### Book X — Entropy's Debugger (`entropys-debugger`, ~1066 words)
+### Book X — Entropy's Debugger (`entropys-debugger`, ~2030 words — expanded)
 
 01. Heat — `/read/entropys-debugger/heat` (~144w)
 02. The Arrow — `/read/entropys-debugger/the-arrow` (~103w)
@@ -142,7 +153,7 @@
 09. Debugging the Dark — `/read/entropys-debugger/debugging-the-dark` (~100w)
 10. A Small Reprieve — `/read/entropys-debugger/a-small-reprieve` (~102w)
 
-### Book XI — The Hidden Stack (`hidden-stack`, ~1364 words)
+### Book XI — The Hidden Stack (`hidden-stack`, ~2362 words — expanded)
 
 01. Below Spacetime — `/read/hidden-stack/below-spacetime` (~163w)
 02. Planck's Floor — `/read/hidden-stack/plancks-floor` (~174w)
@@ -155,7 +166,7 @@
 09. Privileges — `/read/hidden-stack/privileges` (~103w)
 10. Root Access — `/read/hidden-stack/root-access` (~188w)
 
-### Book XII — Voices in the Kernel (`voices-in-the-kernel`, ~1168 words)
+### Book XII — Voices in the Kernel (`voices-in-the-kernel`, ~2077 words — expanded)
 
 01. First Contact Is a Log Line — `/read/voices-in-the-kernel/first-contact-is-a-log-line` (~125w)
 02. The Untranslatable — `/read/voices-in-the-kernel/the-untranslatable` (~96w)
@@ -171,7 +182,7 @@
 ## Movement IV
 
 
-### Book XIII — Collapse of Names (`collapse-of-names`, ~1003 words)
+### Book XIII — Collapse of Names (`collapse-of-names`, ~2007 words — expanded)
 
 01. The Word Fails — `/read/collapse-of-names/the-word-fails` (~139w)
 02. Babel as Feature — `/read/collapse-of-names/babel-as-feature` (~97w)
@@ -184,7 +195,7 @@
 09. New Phonemes — `/read/collapse-of-names/new-phonemes` (~97w)
 10. A Name for This — `/read/collapse-of-names/a-name-for-this` (~99w)
 
-### Book XIV — The Unwritten Constant (`unwritten-constant`, ~1084 words)
+### Book XIV — The Unwritten Constant (`unwritten-constant`, ~2030 words — expanded)
 
 01. The Missing Number — `/read/unwritten-constant/the-missing-number` (~123w)
 02. Free Will as Undecidable — `/read/unwritten-constant/free-will-as-undecidable` (~97w)
@@ -197,7 +208,7 @@
 09. Measuring the Measurer — `/read/unwritten-constant/measuring-the-measurer` (~95w)
 10. We Write It In — `/read/unwritten-constant/we-write-it-in` (~152w)
 
-### Book XV — Threshold of Return (`threshold-of-return`, ~1006 words)
+### Book XV — Threshold of Return (`threshold-of-return`, ~1962 words — expanded)
 
 01. Homesick for Origin — `/read/threshold-of-return/homesick-for-origin` (~122w)
 02. The Way Back Is Through — `/read/threshold-of-return/the-way-back-is-through` (~98w)
@@ -210,7 +221,7 @@
 09. Threshold — `/read/threshold-of-return/threshold` (~97w)
 10. Almost — `/read/threshold-of-return/almost` (~96w)
 
-### Book XVI — Final Gates (`final-gates`, ~1303 words)
+### Book XVI — Final Gates (`final-gates`, ~2378 words — expanded)
 
 01. Approach — `/read/final-gates/approach` (~122w)
 02. The First Gate: Matter — `/read/final-gates/the-first-gate-matter` (~107w)
@@ -224,7 +235,7 @@
 10. Compile, and Remain — `/read/final-gates/compile-and-remain` (~309w)
 
 
-Total ≈ 19522 words (includes per-chapter epigraph lines).
+Total ≈ 35905 words across the sixteen books (v0.3; book-level counts are current; per-chapter counts reflect the live-site text before expansion).
 
 
 *Synced from the live site; chapter pages at `/read/<book>/<chapter>`.*

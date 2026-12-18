@@ -9,6 +9,7 @@ MANIFEST_PATH="${REPO_ROOT}/manifest.json"
 COMPILED_MANUSCRIPT="${RELEASE_DIR}/MANUSCRIPT.md"
 OUTPUT_BASENAME="The-Self-Coding-Cosmos"
 PDF_ENGINE="${PDF_ENGINE:-pdflatex}"
+SKIP_PDF="${SKIP_PDF:-0}"  # set SKIP_PDF=1 to build EPUB/HTML without TeX
 COVER_IMAGE="${COVER_IMAGE:-}"
 
 mkdir -p "${RELEASE_DIR}"
@@ -23,7 +24,7 @@ if [[ "${PDF_ENGINE}" != "pdflatex" && "${PDF_ENGINE}" != "xelatex" ]]; then
   exit 1
 fi
 
-if ! command -v "${PDF_ENGINE}" >/dev/null 2>&1; then
+if [[ "${SKIP_PDF}" != "1" ]] && ! command -v "${PDF_ENGINE}" >/dev/null 2>&1; then
   echo "Error: ${PDF_ENGINE} is required for PDF generation." >&2
   exit 1
 fi
@@ -96,11 +97,22 @@ pandoc "${COMPILED_MANUSCRIPT}" \
   "${pandoc_args[@]}"
 
 pandoc "${COMPILED_MANUSCRIPT}" \
-  -o "${RELEASE_DIR}/${OUTPUT_BASENAME}.pdf" \
-  --pdf-engine="${PDF_ENGINE}" \
+  -o "${RELEASE_DIR}/${OUTPUT_BASENAME}.html" \
+  --standalone --metadata title="The Self-Coding Cosmos" \
   "${pandoc_args[@]}"
+
+if [[ "${SKIP_PDF}" != "1" ]]; then
+  pandoc "${COMPILED_MANUSCRIPT}" \
+    -o "${RELEASE_DIR}/${OUTPUT_BASENAME}.pdf" \
+    --pdf-engine="${PDF_ENGINE}" \
+    "${pandoc_args[@]}"
+else
+  echo "SKIP_PDF=1: skipping PDF."
+fi
 
 echo "Build complete:"
 echo "  - ${RELEASE_DIR}/${OUTPUT_BASENAME}.epub"
-echo "  - ${RELEASE_DIR}/${OUTPUT_BASENAME}.pdf"
+echo "  - ${RELEASE_DIR}/${OUTPUT_BASENAME}.html"
+[[ "${SKIP_PDF}" != "1" ]] && echo "  - ${RELEASE_DIR}/${OUTPUT_BASENAME}.pdf"
+true
 echo "  - ${COMPILED_MANUSCRIPT}"

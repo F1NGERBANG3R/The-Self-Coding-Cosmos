@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Quine — The Self-Coding Cosmos</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>The Self-Coding Cosmos</h1><nav><a href="reader.html">Reader</a><a href="glossary.html">Glossary</a><a href="automaton.html">Cellular Automaton</a><a href="quine.html">Quine</a></nav></header>
+<main><h2>A Program That Prints Itself</h2>
+<p>A <em>quine</em> is a program whose output is its own source code. The book uses it as an image for a universe that produces observers able to write its rules back out. The JavaScript below is a real quine. Press Run: the output is compared, character for character, with the source.</p>
+<h3>Source</h3><pre id="src"></pre><button id="run">Run</button>
+<h3>Output</h3><pre id="out"></pre><p id="verdict"></p>
+<h2>Self-reference without magic</h2>
+<p>The trick is the one von Neumann identified for self-reproducing machines: keep a <em>description</em> of yourself, then use it twice — once as instructions to execute and once as data to copy. Change a character in the source and run again: the result will usually stop being a quine.</p>
+<p><button id="edit">Edit source</button></p>
+</main><script src="quine.js"></script></body></html>
